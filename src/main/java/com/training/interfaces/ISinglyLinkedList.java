@@ -1,15 +1,13 @@
 package com.training.interfaces;
 
-public interface ISinglyLinkedList<T> {
+public interface ISinglyLinkedList<T> extends Iterable<T> {
     int size();
     boolean isEmpty();
     T first();
     T last();
     void addFirst(T element);
     void addLast(T element);
-    /*
-        Removes and returns the first element of the list.
-     */
     T removeFirst();
+    void removeObject(T element);
     boolean contains(T value);
 }

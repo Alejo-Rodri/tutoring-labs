@@ -3,6 +3,9 @@ package com.training.structures;
 import com.training.interfaces.INode;
 import com.training.interfaces.ISinglyLinkedList;
 
+import java.util.Iterator;
+import java.util.Objects;
+
 public class SinglyLinkedListImpl<T> implements ISinglyLinkedList<T> {
     private INode<T> head;
     private INode<T> tail;
@@ -76,5 +79,52 @@ public class SinglyLinkedListImpl<T> implements ISinglyLinkedList<T> {
             current = current.getNext();
         }
         return false;
+    }
+
+    @Override
+    public void removeObject(T element) {
+        if (isEmpty()) return;
+
+        if (head.getValue().equals(element)) {
+            head = head.getNext();
+            if (head == null) tail = null;
+            size--;
+            return;
+        }
+
+        INode<T> current = head;
+        while (current.getNext() != null) {
+            if (current.getNext().getValue().equals(element)) {
+                INode<T> toRemove = current.getNext();
+                current.setNext(toRemove.getNext());
+
+                if (toRemove == tail) {
+                    tail = current;
+                }
+
+                size--;
+                return;
+            }
+            current = current.getNext();
+        }
+    }
+
+    @Override
+    public Iterator<T> iterator() {
+        return new Iterator<T>() {
+            INode<T> current = head;
+
+            @Override
+            public boolean hasNext() {
+                return current != null;
+            }
+
+            @Override
+            public T next() {
+                T value = current.getValue();
+                current = current.getNext();
+                return value;
+            }
+        };
     }
 }
