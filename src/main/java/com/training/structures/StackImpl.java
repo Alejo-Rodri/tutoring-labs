@@ -2,8 +2,15 @@ package com.training.structures;
 
 import com.training.interfaces.IStack;
 
+import java.util.Iterator;
+
 public class StackImpl<T> implements IStack<T> {
     private final SinglyLinkedListImpl<T> list;
+
+    @Override
+    public Iterator<T> iterator() {
+        return list.iterator();
+    }
 
     public StackImpl(T element) {
         list = new SinglyLinkedListImpl<>();

@@ -1,6 +1,6 @@
 package com.training.interfaces;
 
-public interface IStack<T> {
+public interface IStack<T> extends Iterable<T> {
     void push(T element);
     /*
         Removes and returns the top element from the stack
