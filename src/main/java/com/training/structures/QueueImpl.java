@@ -2,8 +2,15 @@ package com.training.structures;
 
 import com.training.interfaces.IQueue;
 
+import java.util.Iterator;
+
 public class QueueImpl<T> implements IQueue<T> {
     private final SinglyLinkedListImpl<T> list;
+
+    @Override
+    public Iterator<T> iterator() {
+        return list.iterator();
+    }
 
     public QueueImpl(T element) {
         list = new SinglyLinkedListImpl<>();

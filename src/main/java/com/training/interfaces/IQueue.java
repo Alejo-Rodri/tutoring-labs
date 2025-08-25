@@ -1,6 +1,6 @@
 package com.training.interfaces;
 
-public interface IQueue<T> {
+public interface IQueue<T> extends Iterable<T> {
     void enqueue(T element);
     /*
         Removes and returns the first element from the queue.
